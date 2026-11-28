@@ -13,7 +13,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: 3.9
+          python-version: '3.x'
 
       - name: update and upgrade pip, setuptools, wheel, and twine
         run: |
@@ -43,4 +43,4 @@ jobs:
         with:
           user: __token__
           password: ${{ secrets.PYPI_API_TOKEN_FLAKE8_ALL_NOT_STRINGS }}
-          packages_dir: ./dist/
+          packages-dir: ./dist/
