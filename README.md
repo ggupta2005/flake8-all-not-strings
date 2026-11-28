@@ -36,6 +36,9 @@ pip install flake8-all-not-strings
 | Code | description |
 |----------|----------|
 | ANS100 | '<<some_module_name>>' import under __all__ is not a string. |
+| ANS101 | '<<some_module_name>>' is a duplicate entry in __all__. |
+| ANS102 | '__all__' is defined but empty (not reported if `__all__` is later extended via `+=`, `.append()`, `.extend()` or `.insert()`). |
+| ANS103 | '__all__' is not defined as a list (reported for tuple, set, dict and string literals; computed values such as `list(...)` or `a + b` are not checked). |
 
 ## Testing
 In order to run unit tests under the `tests/` directory you can do the following steps:-

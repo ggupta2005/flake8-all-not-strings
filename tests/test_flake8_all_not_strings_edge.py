@@ -58,3 +58,32 @@ __all__ = [  # exports
 """
     results = get_results(code)
     assert any("bar" in r for r in results)
+
+
+def test_starred_unpacking_is_not_flagged():
+    assert not get_results('__all__ = [*submodule.__all__, "foo"]')
+
+
+def test_annotated_assignment():
+    results = get_results('__all__: list = ["foo", bar]')
+    assert set(results) == {
+        "1:24: ANS100: 'bar' import under __all__ is not a string."
+    }
+
+
+def test_chained_assignment():
+    results = get_results('x = __all__ = ["foo", bar]')
+    assert set(results) == {
+        "1:22: ANS100: 'bar' import under __all__ is not a string."
+    }
+
+
+def test_augmented_assignment_with_tuple():
+    results = get_results('__all__ = ["foo"]\n__all__ += (bar,)')
+    assert set(results) == {
+        "2:12: ANS100: 'bar' import under __all__ is not a string."
+    }
+
+
+def test_attribute_named_all_is_ignored():
+    assert not get_results("obj.__all__ = [foo]")
