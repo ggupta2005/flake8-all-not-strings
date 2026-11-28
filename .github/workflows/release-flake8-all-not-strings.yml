@@ -43,4 +43,4 @@ jobs:
         with:
           user: __token__
           password: ${{ secrets.PYPI_API_TOKEN_FLAKE8_ALL_NOT_STRINGS }}
-          packages_dir: ./dist/
+          packages-dir: ./dist/
